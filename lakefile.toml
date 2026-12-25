@@ -1,0 +1,25 @@
+name = "two_agents_two_values"
+version = "1.0.0"
+license = "Apache-2.0"
+defaultTargets = ["BivaluedMatroidRigidity", "BivaluedImpossibility", "Challenge"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "BivaluedMatroidRigidity"
+globs = ["BivaluedMatroidRigidity.+"]
+
+[[lean_lib]]
+name = "BivaluedImpossibility"
+globs = ["BivaluedImpossibility.+"]
+
+[[lean_lib]]
+name = "Challenge"

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BivaluedImpossibility.Solution",
+  "theorem_names": [
+    "BivaluedImpossibility.no_mechanism_of_large_odd",
+    "BivaluedImpossibility.no_mechanism_of_large_even",
+    "BivaluedImpossibility.no_mechanism_of_large"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

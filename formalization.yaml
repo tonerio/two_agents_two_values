@@ -1,0 +1,164 @@
+# Copyright (c) 2026 Tonerio Research. Released under Apache 2.0 license (see LICENSE).
+# Tonerio Research (@tonerio) <research@tonerio.org>, https://tonerio.org
+version: "v0.4"
+project:
+  name: "Two agents, two values: when truthful, EF1 and Pareto optimal mechanisms exist"
+  description: >-
+    Deterministic mechanisms without payments for indivisible goods, where every agent values
+    every good at one of two values p > q >= 0 and every good is assigned. We prove that for two
+    agents and every pair 0 < q < p no mechanism is truthful, EF1 and Pareto optimal once the
+    number of goods is large enough. Explicit bounds are 17 for odd numbers of goods if 3q < p,
+    and 26 for even numbers if 2q < p. This confirms a conjecture of Bu and Tao, who ask whether
+    a deterministic truthful mechanism can be EF1 and Pareto optimal for two-valued goods. We also
+    prove that for two agents and at most eight goods one mechanism has the three properties at
+    all prices 0 < q < p. For 3q < p the numbers of goods from 9 to 16 and 18, 20, 22, 24 are not
+    decided here, and for three or more agents nothing is said about which numbers of goods admit
+    such mechanisms.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+classification:
+  arxiv: [cs.GT, econ.TH]
+  msc2020: [91B32, 91B03]
+
+sources:
+  - title: "Definitions and proofs of this repository"
+    type: original-proof
+    location: "PROOF.md, BivaluedImpossibility/, BivaluedMatroidRigidity/"
+    relationship: other
+    note: >-
+      The impossibility proof and the rules for at most eight goods were developed together with
+      this formalization. The case analyses of the local lemmas and these rules were found by
+      computer search and are checked by the Lean kernel. A search of arXiv, Zenodo, GitHub and the
+      papers that cite Bu and Tao on 2026-12-26 found no earlier answer to their question.
+  - title: "Truthful and Almost Envy-Free Mechanism of Allocating Indivisible Goods: the Power of Randomness"
+    authors: ["Xiaolin Bu", "Biaoshuai Tao"]
+    id: "https://arxiv.org/abs/2407.13634"
+    type: paper
+    location: "arXiv:2407.13634v3, Section 2 (definitions), Section 7.1 (two values), Section 9 (question and conjecture)"
+    relationship: background
+    note: >-
+      Section 9 asks whether a deterministic truthful mechanism can be EF1 and Pareto optimal for
+      two-valued goods and conjectures that it cannot. The theorems here answer the question in
+      the conjectured way.
+    author_endorsement: not-contacted
+  - title: "Fair Division with Binary Valuations: One Rule to Rule Them All"
+    authors: ["Daniel Halpern", "Ariel D. Procaccia", "Alexandros Psomas", "Nisarg Shah"]
+    id: "https://arxiv.org/abs/2007.06073"
+    type: paper
+    relationship: background
+    note: >-
+      Truthful, EF1 and Pareto optimal allocation for binary additive valuations (q = 0). Goods
+      that nobody values are not assigned.
+    author_endorsement: not-contacted
+  - title: "Fair and Truthful Mechanisms for Dichotomous Valuations"
+    authors: ["Moshe Babaioff", "Tomer Ezra", "Uriel Feige"]
+    id: "https://arxiv.org/abs/2002.10704"
+    type: paper
+    relationship: background
+    note: >-
+      Truthful and fair mechanisms for dichotomous valuations, which include q = 0. Goods that
+      nobody values are not assigned.
+    author_endorsement: not-contacted
+  - title: "Efficient Reallocation under Additive and Responsive Preferences"
+    authors: ["Haris Aziz", "Péter Biró", "Jérôme Lang", "Julien Lesca", "Jérôme Monnot"]
+    id: "https://arxiv.org/abs/1604.01091"
+    type: paper
+    location: "arXiv:1604.01091v2, Section 3.2.3, Lemmas 4 and 5"
+    relationship: background
+    note: >-
+      The description of Pareto optimality by the numbers of goods valued at p, in
+      BivaluedMatroidRigidity/Efficiency.lean, is a variant of these lemmas for 0 < q < p.
+    author_endorsement: not-contacted
+  - title: "Truthful, Pareto-optimal and EF1 rules that allocate all goods exist for two agents with binary valuations and up to eight goods"
+    authors: ["N. O. Gowda"]
+    id: "https://doi.org/10.5281/zenodo.24831822"
+    type: paper
+    relationship: background
+    note: >-
+      Gives all-goods-assigned rules for two agents and binary valuations (q = 0) up to eight
+      goods, whereas exists_mechanism_of_le_eight here treats strictly positive values 0 < q < p
+      across all m <= 8.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/tonerio/bivalued_matroid_menu_rigidity"
+    relationship: builds-on
+    note: >-
+      The seven modules in BivaluedMatroidRigidity/ are unchanged copies from this package of the
+      same maintainer. It proves existence whenever the number of goods is at most the number of
+      agents plus two.
+  - id: "https://github.com/tonerio/bivalued_ef1_po_neutrality_split"
+    relationship: other
+    note: >-
+      Parallel formalization by the same maintainer without shared proof code. For two agents it
+      proves existence with four or six goods at all prices 0 < q < p.
+  - id: "https://github.com/BoundlessResearch/OpenProblems"
+    relationship: other
+    note: >-
+      Problem CS-J-MECH-0137 of this collection states the positive side of the question in Lean,
+      for all numbers of agents and goods and all 0 <= q < p. The theorem
+      no_mechanism_of_large_odd with 17 goods, q = 1 and p = 4 shows that this statement is false.
+      A single-file version of the proof of this theorem was merged there on 2026-12-25 as pull
+      request 1054. No file of the collection is included here.
+
+status:
+  scope: >-
+    All four theorems of Challenge.lean are proved without sorry or native_decide. The only sorry
+    occurrences are the statement holes in Challenge.lean used by Comparator. The three theorems
+    below are compared by comparator.json. The fourth,
+    BivaluedImpossibility.exists_mechanism_of_le_eight in BivaluedImpossibility/SmallCases.lean, is
+    compared by comparator_small_cases.json, because one of the kernels needs several hours for its
+    tables. For 3q < p the numbers of goods from 9 to 16 and 18, 20, 22, 24 are not decided by
+    these theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BivaluedImpossibility.no_mechanism_of_large
+      file: BivaluedImpossibility/Impossible.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BivaluedImpossibility.no_mechanism_of_large_odd
+      file: BivaluedImpossibility/Impossible.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: BivaluedImpossibility.no_mechanism_of_large_even
+      file: BivaluedImpossibility/Impossible.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    Values are taken in an arbitrary linearly ordered field, archimedean for the theorem on all
+    prices. This covers the rationals and the reals. A report is a Boolean vector marking the goods
+    valued at p. The two values are fixed, so a mechanism may depend on them. Allocations are
+    complete: every good is assigned, also if nobody values it. EF1 is stated as in Definitions 2.1
+    and 2.2 of the source paper, with at most one removed good. The impossibility theorems are for
+    two agents. The question of the source paper is about all numbers of agents, so this settles it.
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4 and Mathlib with lake, leanchecker and Comparator. The case analyses in
+        Certificates.lean were generated by Python programs that call the SAT solver Glucose 4
+        through PySAT. The rules for seven and eight goods were found with the SAT solver CaDiCaL
+        through PySAT. No solver output is trusted: the Lean kernel checks the resulting data.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4,
+    and SAT certificate generation verified end-to-end by the Lean kernel.
+
+review:
+  status: self-assessed
+  notes: >-
+    The checks were mechanical: lake build with warnings as errors, an axiom audit, leanchecker per
+    module and Comparator with six kernels. No human or peer
+    review of the statements or proofs is claimed.

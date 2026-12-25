@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "BivaluedImpossibility.Solution",
+  "theorem_names": [
+    "BivaluedImpossibility.exists_mechanism_of_le_eight"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
